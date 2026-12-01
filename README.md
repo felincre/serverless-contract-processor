@@ -1,8 +1,8 @@
 # Ingesta y Procesamiento de Contratos de Alquiler
 
-Proyecto integrador del módulo Cloud Computing (ITBA).
+Arquitectura serverless orientada a eventos en AWS para la ingesta, extracción y persistencia automatizada de contratos de alquiler, con infraestructura como código (OpenTofu) y emulación local mediante LocalStack y Docker Compose.
 
-> **Integrantes:** Felipe Indalecio Crespo
+> **Autor:** Felipe Indalecio Crespo
 
 ## Problema
 
@@ -50,17 +50,14 @@ Este repositorio contiene la implementación completa de la arquitectura y la l�
 
 ---
 
-## Checklist del proyecto
+## Características y Componentes Clave
 
-Al final del módulo, este repo debería tener:
-
-- [x] `docs/architecture.md` con tu diagrama y componentes
-- [x] `docs/decisions.md` con al menos 5 decisiones documentadas (ADR)
-- [x] `iam/` con los JSON de tu solución (trust + policies + bucket policy)
-- [x] `scripts/` con al menos 3 demos automatizados (idempotentes)
-- [x] `compose.yaml` con los servicios que tu arquitectura usa
-- [x] Tests unitarios (`pytest` pasa)
-- [x] README explicando cómo correrlo end-to-end
+- `docs/architecture.md`: Diagrama de arquitectura y flujo de componentes.
+- `docs/decisions.md`: Registro de decisiones de arquitectura (ADR).
+- `iam/`: Políticas JSON de menor privilegio (Trust, Lambda, S3 Bucket y SQS).
+- `scripts/`: Scripts automatizados e idempotentes de despliegue, carga y verificación.
+- `compose.yaml`: Stack local con LocalStack y PostgreSQL.
+- `tests/`: Suite de pruebas unitarias e infraestructura con `pytest`.
 
 ---
 
@@ -135,11 +132,3 @@ Aunque la infraestructura de desarrollo local utiliza simulaciones (mocks) para 
 3. **Data Lakehouse para Analítica (S3 + Glue + Athena):** Para habilitar reportería y tableros BI (ej. valor de alquiler promedio, tasas de morosidad) sin sobrecargar la base transaccional PostgreSQL, se proyecta un **Data Lake estructurado por zonas de madurez** en S3 buckets separados (`landing`, `raw`, `curated`, `consumer`) usando formato **Apache Parquet** indexado por **AWS Glue Data Catalog** y consultado de forma serverless de bajo costo mediante **Amazon Athena**.
 
 Este flujo desacoplado garantiza escalabilidad transaccional y analítica, protegiendo además la privacidad de datos sensibles de inquilinos (PII) en la zona curada.
-
----
-
-## Referencias del curso
-
-- Repo de demos por clase: [cloud-foundations-lab](https://github.com/maxflorentin/cloud-foundations-lab)
-- AWS Academy Cloud Architecting (Spanish LATAM): los módulos cubren la teoría
-- `cloud-foundations-lab` tiene labs 04 (IAM), 05 (EC2), 06 (S3), 07 (VPC), 08 (RDS) — usar como referencia

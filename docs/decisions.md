@@ -148,12 +148,12 @@ Este registro documenta las decisiones clave de arquitectura tomadas durante el 
 
 ### 011 — Modularización de IaC y Estructuración Multi-ambiente para el Aislamiento de Entornos
 
-- **Decisión:** Mantener una estructura de directorios de infraestructura unificada (`iac/`) parametrizada mediante variables en lugar de implementar una modularización completa con directorios físicos separados para `dev` y `prod` (Clase 17), justificando esta decisión para optimizar la portabilidad académica y la emulación local simplificada del proyecto.
-- **Contexto:** En despliegues empresariales reales (Clase 17), la buena práctica exige estructurar el código de IaC utilizando **Módulos de Terraform/OpenTofu** (código reutilizable y parametrizado) y separar físicamente los archivos de estado (`.tfstate`) en directorios distintos para desarrollo y producción (`envs/dev` y `envs/prod`). Esto aísla los entornos y evita que un error de configuración en desarrollo destruya recursos de producción por accidente. Sin embargo, en el contexto de este proyecto final y su demo local:
+- **Decisión:** Mantener una estructura de directorios de infraestructura unificada (`iac/`) parametrizada mediante variables en lugar de implementar una modularización completa con directorios físicos separados para `dev` y `prod`, optimizando la portabilidad y la emulación local simplificada del proyecto.
+- **Contexto:** En despliegues empresariales reales, la buena práctica exige estructurar el código de IaC utilizando **Módulos de Terraform/OpenTofu** (código reutilizable y parametrizado) y separar físicamente los archivos de estado (`.tfstate`) en directorios distintos para desarrollo y producción (`envs/dev` y `envs/prod`). Esto aísla los entornos y evita que un error de configuración en desarrollo destruya recursos de producción por accidente. Sin embargo, en el contexto de esta arquitectura y su demo local:
   1. La infraestructura se emula localmente sobre un único contenedor de LocalStack.
   2. El entorno se despliega de forma automática en GitHub Codespaces mediante scripts bash automatizados de un solo clic.
 - **Alternativas:**
-  1. *Modularizar el código de S3, Lambda y RDS en la estructura dev/prod de la Clase 17:* Requiere crear directorios duplicados, inicializar OpenTofu de forma independiente en cada carpeta y reescribir los scripts de deploy locales para apuntar a múltiples rutas de estado.
+  1. *Modularizar el código de S3, Lambda y RDS en directorios separados por entorno:* Requiere crear directorios duplicados, inicializar OpenTofu de forma independiente en cada carpeta y reescribir los scripts de deploy locales para apuntar a múltiples rutas de estado.
   2. *Mantener la estructura unificada parametrizada (Elegida):* Utilizar un único directorio `iac/` y controlar la creación de recursos de producción (como el RDS Multi-AZ o el Security Group dedicado de RDS) de forma dinámica usando condicionales (`count = var.environment == "prod" ? 1 : 0`).
 - **Tradeoff:**
   - *Ventajas:*

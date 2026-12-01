@@ -12,7 +12,7 @@ El proyecto consiste en diseñar y aprovisionar de forma 100% reproducible la in
 *   **M (Medible):** Garantizar que el 100% de los recursos necesarios de cómputo, red, almacenamiento y seguridad se desplieguen y se destruyan mediante un único comando de OpenTofu/Terraform en local (idempotencia y reproducibilidad).
 *   **A (Alcanzable):** Construido sobre LocalStack Community emulando los servicios S3, Lambda, VPC e IAM. La base de datos RDS se emulará mediante un contenedor PostgreSQL integrado en la misma red de Docker.
 *   **R (Relevante):** Resuelve el problema común de procesar archivos de contratos de forma desacoplada y segura, asegurando políticas de menor privilegio (IAM) y protección de red (VPC).
-*   **T (Temporal):** Completar y defender la solución reproducible antes de la fecha final del curso (Agosto 2026).
+*   **T (Temporal):** Completar y validar la solución reproducible en un entorno local-first listo para su posterior despliegue en AWS.
 
 ---
 

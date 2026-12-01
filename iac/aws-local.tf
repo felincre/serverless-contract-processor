@@ -1,4 +1,4 @@
-# Provider AWS apuntando a LocalStack (local-first del curso).
+# Provider AWS apuntando a LocalStack (entorno de desarrollo local-first).
 # Configurado para simular S3, IAM, Lambda, Secrets Manager, etc.
 
 terraform {

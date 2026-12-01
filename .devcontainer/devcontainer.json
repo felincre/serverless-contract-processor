@@ -1,5 +1,5 @@
 {
-  "name": "proyecto-final-starter",
+  "name": "serverless-contract-processor",
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
 
   "features": {

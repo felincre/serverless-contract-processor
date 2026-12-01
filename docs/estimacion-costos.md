@@ -1,6 +1,6 @@
 # Estimación de Costos (FinOps) — Ingesta y Procesamiento de Contratos
 
-Este documento detalla el análisis de costos para el entorno de desarrollo y la proyección para producción del proyecto integrador, adaptado al modelo de negocio de una **plataforma SaaS de gestión de alquileres** (donde propietarios y administradores digitalizan y automatizan la extracción de datos de sus contratos).
+Este documento detalla el análisis de costos para el entorno de desarrollo y la proyección para producción del proyecto, adaptado al modelo de negocio de una **plataforma SaaS de gestión de alquileres** (donde propietarios y administradores digitalizan y automatizan la extracción de datos de sus contratos).
 
 ---
 
